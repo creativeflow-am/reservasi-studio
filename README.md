@@ -1,11 +1,47 @@
-<div align="center">
+# PodReserve - Student Studio Network
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Aplikasi reservasi studio podcast untuk mahasiswa yang terintegrasi dengan Google Sheets.
 
-  <h1>Built with AI Studio</h2>
+## Persiapan Pengembangan Lokal (VS Code)
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+Jika Anda ingin menjalankan aplikasi ini di komputer lokal menggunakan Visual Studio Code, ikuti langkah-langkah berikut:
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+### 1. Prasyarat
+Pastikan Anda sudah menginstal:
+- [Node.js](https://nodejs.org/) (Versi 18 atau lebih baru)
+- [Git](https://git-scm.com/)
 
-</div>
+### 2. Instalasi Dependensi
+Buka terminal di VS Code dan jalankan:
+```bash
+npm install
+```
+
+> **Catatan Penting (better-sqlite3):**
+> Library `better-sqlite3` adalah library native. Jika Anda menemui error saat instalasi, pastikan Anda memiliki build tools yang diperlukan (seperti Python dan C++ build tools di Windows, atau Xcode di Mac).
+
+### 3. Konfigurasi Environment
+Buat file `.env` di root folder jika diperlukan, namun untuk saat ini aplikasi sudah menggunakan konfigurasi default di `server.ts`.
+
+### 4. Menjalankan Aplikasi
+Untuk memulai server pengembangan (Full-stack):
+```bash
+npm run dev
+```
+Aplikasi akan berjalan di `http://localhost:3000`.
+
+## Struktur Proyek
+- `server.ts`: Backend Express dengan integrasi SQLite dan Google Apps Script.
+- `src/App.tsx`: Frontend React dengan Tailwind CSS.
+- `podcast_studio.db`: Database lokal SQLite (akan dibuat otomatis saat pertama kali dijalankan).
+- `uploads/`: Folder penyimpanan sementara untuk file PDF yang diunggah.
+
+## Tips VS Code
+- Instal ekstensi **Tailwind CSS IntelliSense** untuk bantuan penulisan class CSS.
+- Instal ekstensi **ESLint** dan **Prettier** untuk menjaga kerapian kode.
+- Jika `better-sqlite3` menunjukkan error "red squiggles", coba jalankan `npm install` dan restart VS Code.
+
+## Fitur Utama
+- **Real-time Sync**: Data disinkronkan langsung dengan Google Sheets.
+- **WhatsApp Integration**: Notifikasi otomatis ke Kepala Lab dan tombol hubungi mahasiswa.
+- **PDF Upload**: Mahasiswa dapat mengunggah surat permohonan yang akan otomatis terunggah ke Google Drive via Apps Script.
